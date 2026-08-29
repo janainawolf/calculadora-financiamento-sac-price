@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanciaFácil - Calculadora SAC ou Price</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Calculadora SAC ou Price</h1>
+        <p class="subtitulo">Use a calculadora SAC ou Price para entender a diferença entre as duas formas de amortização de financiamentos e ver as tabelas com as informações.</p>
+        
+        <div class="form-grid-layout">
+            <!-- Linha 1 -->
+            <div class="input-box">
+                <label for="valor">Valor ⓘ</label>
+                <input type="text" id="valor" placeholder="R$ 0,00" required>
+            </div>
+
+            <div class="input-box">
+                <label for="entrada">Valor de entrada ⓘ</label>
+                <input type="text" id="entrada" placeholder="R$ 0,00">
+            </div>
+
+            <!-- Linha 2 -->
+            <div class="input-box">
+                <label for="taxa">Taxa de juros ⓘ</label>
+                <div class="prazo-combobox">
+                    <input type="text" id="taxa" readonly style="background-color: #f1f3f5; color: #444; font-weight: bold;">
+                    <select id="tipoTaxa">
+                        <option value="anual" selected>Anual</option>
+                        <option value="mensal">Mensal</option>
+                    </select>
+                </div>
+                <small id="status-selic" style="color: #6c757d; font-size: 11px; margin-top: 2px;">⏳ Conectando ao Banco Central...</small>
+            </div>
+
+            <div class="input-box">
+                <label for="prazoMaximo">Período em ⓘ</label>
+                <div class="prazo-combobox">
+                    <input type="number" id="prazoMaximo" value="1" min="1" required>
+                    <select id="tipoPeriodo">
+                        <option value="meses" selected>Meses</option>
+                        <option value="anos">Anos</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Linha 3 -->
+            <div class="input-box">
+                <label for="renda">Sua Renda Mensal (R$ - Opcional)</label>
+                <input type="text" id="renda" placeholder="R$ 0,00">
+            </div>
+
+            <div class="input-box">
+                <label for="limite">Limite de Comprometimento de Renda (%)</label>
+                <input type="number" id="limite" value="30">
+            </div>
+        </div>
+
+        <button type="button" id="calcular">Calcular</button>
+
+        <section id="resultados" class="resultados-container"></section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
